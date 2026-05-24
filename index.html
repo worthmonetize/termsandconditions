@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms & Conditions — Next Level Digital Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F5DFA0;
+    --gold-dark: #8A6A20;
+    --dark: #0A0A0F;
+    --dark-2: #111118;
+    --dark-3: #1A1A24;
+    --dark-4: #22222E;
+    --dark-5: #2C2C3A;
+    --white: #FFFFFF;
+    --white-80: rgba(255,255,255,0.8);
+    --white-60: rgba(255,255,255,0.6);
+    --white-30: rgba(255,255,255,0.3);
+    --white-10: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 13px; font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO BANNER ── */
+  .page-hero {
+    padding: 140px 24px 80px;
+    text-align: center;
+    background: linear-gradient(180deg, #0d0b1a 0%, var(--dark) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page-hero-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.08);
+    padding: 6px 18px; border-radius: 50px;
+    margin-bottom: 24px;
+  }
+  .page-hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .page-hero h1 span { color: var(--gold); }
+  .page-hero-sub {
+    font-size: 15px; color: var(--white-60);
+    max-width: 520px; margin: 0 auto;
+  }
+  .page-hero-date {
+    margin-top: 20px;
+    font-size: 13px; color: var(--white-30);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── DIVIDER LINE ── */
+  .gold-divider {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 60px;
+  }
+
+  /* ── CONTENT LAYOUT ── */
+  .content-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 80px 24px 120px;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--dark-2);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .toc::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+    border-radius: 4px 0 0 4px;
+  }
+  .toc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--gold); margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+  .toc ol {
+    list-style: none;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px;
+    counter-reset: toc-counter;
+  }
+  .toc ol li {
+    counter-increment: toc-counter;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toc ol li::before {
+    content: counter(toc-counter, decimal-leading-zero);
+    font-size: 11px; font-weight: 700; color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    padding: 2px 7px; border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .toc ol li a {
+    color: var(--white-60); text-decoration: none;
+    font-size: 14px; transition: color 0.2s;
+  }
+  .toc ol li a:hover { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  .terms-section {
+    margin-bottom: 56px;
+    scroll-margin-top: 90px;
+  }
+  .section-number {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .terms-section h2 {
+    font-size: 26px; font-weight: 800;
+    color: var(--white); margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .terms-section p {
+    font-size: 15px; color: var(--white-60);
+    margin-bottom: 14px; line-height: 1.8;
+  }
+  .terms-section p:last-child { margin-bottom: 0; }
+  .terms-section ul, .terms-section ol {
+    margin: 12px 0 18px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  .terms-section ul li, .terms-section ol li {
+    font-size: 15px; color: var(--white-60);
+    padding: 8px 0 8px 28px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.7;
+  }
+  .terms-section ul li::before {
+    content: '✦';
+    position: absolute; left: 0;
+    color: var(--gold); font-size: 10px; top: 11px;
+  }
+  .terms-section ol { counter-reset: ol-counter; }
+  .terms-section ol li { counter-increment: ol-counter; }
+  .terms-section ol li::before {
+    content: counter(ol-counter) '.';
+    position: absolute; left: 0;
+    color: var(--gold); font-size: 13px; font-weight: 700; top: 8px;
+  }
+  .terms-section strong { color: var(--white-80); font-weight: 600; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.22);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .highlight-box p {
+    color: var(--gold-light) !important;
+    font-size: 14px !important;
+    margin: 0 !important;
+  }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background: rgba(239,68,68,0.06);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .warning-box p {
+    color: rgba(255,180,180,0.9) !important;
+    font-size: 14px !important;
+    margin: 0 !important;
+  }
+
+  /* ── CONTACT CARD ── */
+  .contact-card {
+    background: var(--dark-2);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .contact-card h3 {
+    font-size: 22px; color: var(--white); margin-bottom: 10px;
+  }
+  .contact-card p { color: var(--white-60); font-size: 15px; margin-bottom: 24px; }
+  .contact-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), #E8C060);
+    color: var(--dark);
+    font-size: 14px; font-weight: 700;
+    padding: 14px 36px; border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,168,76,0.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark-2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .footer-text { font-size: 13px; color: var(--white-30); }
+  .footer-links {
+    margin-top: 16px;
+    display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-size: 13px; color: var(--white-60);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    position: fixed; bottom: 32px; right: 32px;
+    width: 46px; height: 46px;
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+    transition: all 0.3s;
+    opacity: 0; pointer-events: none;
+  }
+  .back-top.visible { opacity: 1; pointer-events: all; }
+  .back-top:hover { transform: translateY(-4px); }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    .toc ol { grid-template-columns: 1fr; }
+    .toc { padding: 24px 22px; }
+    .content-wrap { padding: 60px 20px 100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://worthmonetizedigital.gumroad.com/l/digital?wanted=true" class="nav-logo">Next Level Roadmap</a>
+  <a href="https://worthmonetizedigital.gumroad.com/l/digital?wanted=true" target="_blank" class="nav-cta">⚡ Instant Access</a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-label">Legal Document</div>
+  <h1>Terms & <span>Conditions</span></h1>
+  <p class="page-hero-sub">Please read these terms carefully before purchasing or using the Next Level Digital Roadmap.</p>
+  <p class="page-hero-date">Last Updated: January 1, 2025 &nbsp;·&nbsp; Effective Immediately</p>
+</div>
+
+<!-- GOLD LINE -->
+<div class="gold-divider"></div>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc fade-in">
+    <div class="toc-title">📋 Table of Contents</div>
+    <ol>
+      <li><a href="#acceptance">Acceptance of Terms</a></li>
+      <li><a href="#product">Product Description</a></li>
+      <li><a href="#purchase">Purchase & Payment</a></li>
+      <li><a href="#license">License & Usage Rights</a></li>
+      <li><a href="#refund">Refund Policy</a></li>
+      <li><a href="#ip">Intellectual Property</a></li>
+      <li><a href="#prohibited">Prohibited Uses</a></li>
+      <li><a href="#disclaimer">Disclaimer of Warranties</a></li>
+      <li><a href="#liability">Limitation of Liability</a></li>
+      <li><a href="#privacy">Privacy & Data</a></li>
+      <li><a href="#changes">Changes to Terms</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div class="terms-section fade-in" id="acceptance">
+    <div class="section-number">Section 01</div>
+    <h2>Acceptance of Terms</h2>
+    <p>By purchasing, downloading, or accessing the <strong>Next Level Digital Roadmap</strong>, you agree to be fully bound by these Terms and Conditions. If you do not agree with any part of these terms, you must not access or use this product.</p>
+    <p>These Terms constitute a legally binding agreement between you ("Customer", "User") and Next Level Digital ("we", "us", "our"). Your continued use of the product following any updates to these Terms constitutes your acceptance of the revised terms.</p>
+    <div class="highlight-box">
+      <p>⚠️ By completing your purchase, you confirm that you are at least 18 years of age and have the legal authority to enter into this agreement.</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="terms-section fade-in" id="product">
+    <div class="section-number">Section 02</div>
+    <h2>Product Description</h2>
+    <p>The Next Level Digital Roadmap is a <strong>digital educational product</strong> consisting of:</p>
+    <ul>
+      <li>45+ step-by-step modules covering digital product creation, marketing, and scaling</li>
+      <li>Bonus AI-powered tools, templates, worksheets, and frameworks</li>
+      <li>Marketing guides, pricing calculators, and launch checklists</li>
+      <li>Lifetime access to all current content and future updates</li>
+      <li>Community support access</li>
+    </ul>
+    <p>The product is delivered digitally via Gumroad immediately upon successful payment. We reserve the right to update, modify, or expand the product content at any time without prior notice, always in the interest of delivering greater value.</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="terms-section fade-in" id="purchase">
+    <div class="section-number">Section 03</div>
+    <h2>Purchase & Payment</h2>
+    <p>All purchases are processed securely through <strong>Gumroad</strong>, a third-party payment processor. By making a purchase, you also agree to Gumroad's Terms of Service and Privacy Policy.</p>
+    <ul>
+      <li>Payment is required in full before access is granted</li>
+      <li>All prices are listed in US Dollars (USD)</li>
+      <li>We accept all major credit/debit cards and PayPal</li>
+      <li>Your purchase is a one-time payment with no recurring fees</li>
+      <li>You will receive an email confirmation and access link upon successful payment</li>
+    </ul>
+    <p>Next Level Digital reserves the right to change pricing at any time. Price changes will not affect purchases already completed.</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="terms-section fade-in" id="license">
+    <div class="section-number">Section 04</div>
+    <h2>License & Usage Rights</h2>
+    <p>Upon purchase, you are granted a <strong>non-exclusive, non-transferable, personal license</strong> to access and use the Next Level Digital Roadmap for your own personal or business education purposes.</p>
+    <p>This license permits you to:</p>
+    <ul>
+      <li>Access and study all modules and materials for personal learning</li>
+      <li>Apply the strategies, methods, and frameworks taught in your own business</li>
+      <li>Reference the materials for your own digital product creation</li>
+      <li>Use the included tools and templates in your own projects</li>
+    </ul>
+    <p>This license does <strong>not</strong> permit you to:</p>
+    <ul>
+      <li>Share, resell, sublicense, or redistribute any part of the product</li>
+      <li>Claim the materials as your own creation or intellectual property</li>
+      <li>Use the content to create competing educational products</li>
+      <li>Share login credentials or access links with others</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="terms-section fade-in" id="refund">
+    <div class="section-number">Section 05</div>
+    <h2>Refund Policy</h2>
+    <p>Due to the <strong>instant digital delivery</strong> nature of this product, all sales are considered final once access has been granted. We do not offer refunds once the product has been accessed or downloaded.</p>
+    <div class="warning-box">
+      <p>⚠️ Because digital products are delivered immediately upon purchase, we are unable to offer refunds after access has been provided. Please review all product details carefully before purchasing.</p>
+    </div>
+    <p>However, if you experience a <strong>technical issue</strong> that prevents you from accessing the product and our team is unable to resolve it within 7 business days, you may be eligible for a full refund at our discretion.</p>
+    <p>To request assistance, contact us at the email provided in the Contact section below within 7 days of purchase.</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="terms-section fade-in" id="ip">
+    <div class="section-number">Section 06</div>
+    <h2>Intellectual Property</h2>
+    <p>All content within the Next Level Digital Roadmap — including but not limited to text, graphics, images, tools, frameworks, templates, layouts, and methodology — is the <strong>exclusive intellectual property</strong> of Next Level Digital and is protected by applicable copyright, trademark, and intellectual property laws.</p>
+    <p>Unauthorized reproduction, distribution, or use of any part of this product is strictly prohibited and may result in legal action.</p>
+    <ul>
+      <li>All rights not expressly granted in this agreement are reserved by Next Level Digital</li>
+      <li>You may not remove or alter any copyright notices from the materials</li>
+      <li>Trademarks and branding elements may not be used without written permission</li>
+    </ul>
+  </div>
+
+  <!-- 7 -->
+  <div class="terms-section fade-in" id="prohibited">
+    <div class="section-number">Section 07</div>
+    <h2>Prohibited Uses</h2>
+    <p>You agree that you will not use the Next Level Digital Roadmap in any way that:</p>
+    <ul>
+      <li>Violates any applicable local, national, or international law or regulation</li>
+      <li>Involves sharing, reselling, or distributing access to any third party</li>
+      <li>Reproduces, duplicates, copies, or exploits any portion of the product for commercial purposes</li>
+      <li>Misrepresents the origin or ownership of the content</li>
+      <li>Engages in any conduct that restricts or inhibits anyone's use or enjoyment of the product</li>
+      <li>Attempts to gain unauthorized access to any part of our systems or servers</li>
+    </ul>
+    <p>We reserve the right to terminate your access immediately and without refund if any prohibited use is identified.</p>
+  </div>
+
+  <!-- 8 -->
+  <div class="terms-section fade-in" id="disclaimer">
+    <div class="section-number">Section 08</div>
+    <h2>Disclaimer of Warranties</h2>
+    <p>The Next Level Digital Roadmap is provided on an <strong>"as is" and "as available"</strong> basis. Next Level Digital makes no warranties, expressed or implied, regarding the product's completeness, reliability, or fitness for a particular purpose.</p>
+    <p>We do not guarantee that:</p>
+    <ul>
+      <li>You will achieve specific financial results by following the materials</li>
+      <li>The strategies presented will work in all markets or situations</li>
+      <li>The product will be error-free or uninterrupted at all times</li>
+      <li>The information will remain current or applicable indefinitely</li>
+    </ul>
+    <div class="highlight-box">
+      <p>💡 Results vary based on individual effort, experience, market conditions, and other factors outside our control. Any income or earnings examples are illustrative and not guarantees.</p>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="terms-section fade-in" id="liability">
+    <div class="section-number">Section 09</div>
+    <h2>Limitation of Liability</h2>
+    <p>To the fullest extent permitted by applicable law, <strong>Next Level Digital shall not be liable</strong> for any indirect, incidental, special, consequential, or punitive damages, including but not limited to:</p>
+    <ul>
+      <li>Loss of profits, revenue, or business opportunities</li>
+      <li>Loss of data or business information</li>
+      <li>Business interruption or loss of goodwill</li>
+      <li>Personal injury or property damage arising from your use of the product</li>
+    </ul>
+    <p>In no event shall our total liability to you for all claims arising out of or relating to the product exceed the amount you paid for the product.</p>
+  </div>
+
+  <!-- 10 -->
+  <div class="terms-section fade-in" id="privacy">
+    <div class="section-number">Section 10</div>
+    <h2>Privacy & Data</h2>
+    <p>Your privacy is important to us. When you purchase the Next Level Digital Roadmap, we collect only the information necessary to process your order and deliver the product. This may include your name, email address, and payment information (processed securely by Gumroad).</p>
+    <ul>
+      <li>We do not sell or share your personal information with third parties for marketing purposes</li>
+      <li>We may contact you via email regarding your purchase, product updates, or important announcements</li>
+      <li>You may unsubscribe from marketing emails at any time</li>
+      <li>Payment information is handled entirely by Gumroad and is never stored by us</li>
+    </ul>
+    <p>For detailed information on how Gumroad handles your data, please refer to their Privacy Policy on the Gumroad website.</p>
+  </div>
+
+  <!-- 11 -->
+  <div class="terms-section fade-in" id="changes">
+    <div class="section-number">Section 11</div>
+    <h2>Changes to Terms</h2>
+    <p>Next Level Digital reserves the right to modify these Terms and Conditions at any time. Changes will be effective immediately upon posting the updated Terms on this page. The "Last Updated" date at the top of this document will reflect the most recent revision.</p>
+    <p>It is your responsibility to review these Terms periodically. Your continued use of the product after any changes constitutes your acceptance of the new Terms. If you do not agree to the revised Terms, you must discontinue use of the product.</p>
+  </div>
+
+  <!-- CONTACT CARD -->
+  <div class="contact-card fade-in">
+    <h3>Have Questions About These Terms?</h3>
+    <p>We're here to help. Reach out before your purchase if you need any clarification.</p>
+    <a href="https://worthmonetizedigital.gumroad.com/l/digital?wanted=true" target="_blank" class="contact-btn">⚡ Get Instant Access</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Next Level Digital Roadmap</div>
+  <p class="footer-text">© 2025 Next Level Digital. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="https://worthmonetizedigital.gumroad.com/l/digital?wanted=true">Get Access</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Refund Policy</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#" class="back-top" id="backTop">↑</a>
+
+<script>
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Back to top button
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 400);
+  });
+</script>
+
+</body>
+</html>
